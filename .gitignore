@@ -1,0 +1,33 @@
+# CMake build directories
+/build/
+/build-*/
+/cmake-build-*/
+/CMakeFiles/
+/CMakeCache.txt
+/cmake_install.cmake
+/CMakeUserPresets.json
+
+# Compiled binaries and intermediate files
+*.exe
+*.dll
+*.so
+*.dylib
+*.vst3
+*.app/
+*.o
+*.obj
+*.a
+*.lib
+*.exp
+*.ilk
+*.pdb
+*.idb
+*.pch
+/obelisk_render
+/Tests/dsp_test
+
+# IDE and OS files
+.vs/
+*.user
+.DS_Store
+Thumbs.db
