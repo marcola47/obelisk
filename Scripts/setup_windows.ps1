@@ -52,8 +52,9 @@ $principal = New-Object Security.Principal.WindowsPrincipal($identity)
 if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
     try {
         Write-Host 'Requesting administrator permission...'
-        $process = Start-Process -FilePath 'powershell.exe' -Verb RunAs -Wait -PassThru `
+        $process = Start-Process -FilePath 'powershell.exe' -Verb RunAs -PassThru `
             -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$PSCommandPath`" -ElevatedBySetup"
+        $process.WaitForExit()
         exit $process.ExitCode
     }
     catch {
